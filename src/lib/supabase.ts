@@ -435,5 +435,191 @@ export function checkAndSeedMockData() {
 
       localStorage.setItem(telemetryKey, JSON.stringify(logs));
     }
+
+    // Seed alarm logs if not present or less than 5 items
+    const alarmKey = 'renopatch_alarm_logs';
+    const existingAlarms = localStorage.getItem(alarmKey);
+    if (!existingAlarms || JSON.parse(existingAlarms).length < 5) {
+      const now = Date.now();
+      const initialAlarms: AlarmLog[] = [
+        {
+          id: 'ALM-001',
+          patient_id: 'P003',
+          patient_name: 'Made Wijaya',
+          risk_level: 'High',
+          trigger_reason: 'Dehidrasi Ekstrem (GSR 22%) & Takikardia (HR 124 bpm)',
+          heart_rate: 124,
+          spo2: 91,
+          gsr_value: 22,
+          env_temp: 37.5,
+          takri_score: 93,
+          event_time: new Date(now - 10 * 60000).toISOString(),
+          is_handled: false
+        },
+        {
+          id: 'ALM-002',
+          patient_id: 'P001',
+          patient_name: 'Budi Santoso',
+          risk_level: 'Moderate',
+          trigger_reason: 'Tingkat Dehidrasi Sedang (GSR 34%) pada Suhu Panas (35.8°C)',
+          heart_rate: 99,
+          spo2: 96,
+          gsr_value: 34,
+          env_temp: 35.8,
+          takri_score: 52,
+          event_time: new Date(now - 25 * 60000).toISOString(),
+          is_handled: false
+        },
+        {
+          id: 'ALM-003',
+          patient_id: 'P003',
+          patient_name: 'Made Wijaya',
+          risk_level: 'High',
+          trigger_reason: 'Penurunan SpO₂ Kritis (90%) saat Latihan Lapangan Exertional',
+          heart_rate: 135,
+          spo2: 90,
+          gsr_value: 19,
+          env_temp: 38.2,
+          takri_score: 98,
+          event_time: new Date(now - 55 * 60000).toISOString(),
+          is_handled: false
+        },
+        {
+          id: 'ALM-004',
+          patient_id: 'P002',
+          patient_name: 'Siti Rahma',
+          risk_level: 'Moderate',
+          trigger_reason: 'Suhu Kulit Tinggi (38.8°C) pada Kelembapan Rendah',
+          heart_rate: 104,
+          spo2: 95,
+          gsr_value: 39,
+          env_temp: 36.1,
+          takri_score: 61,
+          event_time: new Date(now - 90 * 60000).toISOString(),
+          is_handled: false
+        },
+        {
+          id: 'ALM-005',
+          patient_id: 'P001',
+          patient_name: 'Budi Santoso',
+          risk_level: 'Low',
+          trigger_reason: 'Kenaikan Detak Jantung Ringan saat Aktivitas Sedang',
+          heart_rate: 92,
+          spo2: 97,
+          gsr_value: 54,
+          env_temp: 32.5,
+          takri_score: 31,
+          event_time: new Date(now - 140 * 60000).toISOString(),
+          is_handled: true,
+          handled_by: 'Dr. Renopatch',
+          handled_at: new Date(now - 110 * 60000).toISOString(),
+          notes: 'Diberikan minum air mineral 300ml, kondisi stabil.'
+        },
+        {
+          id: 'ALM-006',
+          patient_id: 'P002',
+          patient_name: 'Siti Rahma',
+          risk_level: 'Low',
+          trigger_reason: 'Aktivitas Tinggi pada Cuaca Panas Terik',
+          heart_rate: 88,
+          spo2: 98,
+          gsr_value: 62,
+          env_temp: 33.2,
+          takri_score: 28,
+          event_time: new Date(now - 180 * 60000).toISOString(),
+          is_handled: true,
+          handled_by: 'Dr. Renopatch',
+          handled_at: new Date(now - 160 * 60000).toISOString(),
+          notes: 'Pasien disarankan istirahat di area berteduh dan diberikan suplemen rehidrasi.'
+        },
+        {
+          id: 'ALM-007',
+          patient_id: 'P003',
+          patient_name: 'Made Wijaya',
+          risk_level: 'High',
+          trigger_reason: 'Lonjakan Suhu Kulit (39.1°C) - Risiko Heatstroke',
+          heart_rate: 128,
+          spo2: 92,
+          gsr_value: 21,
+          env_temp: 37.9,
+          takri_score: 95,
+          event_time: new Date(now - 240 * 60000).toISOString(),
+          is_handled: true,
+          handled_by: 'Dr. Renopatch',
+          handled_at: new Date(now - 200 * 60000).toISOString(),
+          notes: 'Evakuasi medis ke Posko Utama, dilakukan pendinginan kompres es.'
+        },
+        {
+          id: 'ALM-008',
+          patient_id: 'P001',
+          patient_name: 'Budi Santoso',
+          risk_level: 'Moderate',
+          trigger_reason: 'Penurunan Nilai Konduktansi Kulit GSR (31%)',
+          heart_rate: 98,
+          spo2: 95,
+          gsr_value: 31,
+          env_temp: 34.0,
+          takri_score: 56,
+          event_time: new Date(now - 320 * 60000).toISOString(),
+          is_handled: true,
+          handled_by: 'Dr. Renopatch',
+          handled_at: new Date(now - 290 * 60000).toISOString(),
+          notes: 'Diberikan larutan elektrolit oral.'
+        },
+        {
+          id: 'ALM-009',
+          patient_id: 'P002',
+          patient_name: 'Siti Rahma',
+          risk_level: 'Low',
+          trigger_reason: 'Peringatan Baterai Sensor Renopatch Rendah (15%)',
+          heart_rate: 76,
+          spo2: 99,
+          gsr_value: 68,
+          env_temp: 30.5,
+          takri_score: 12,
+          event_time: new Date(now - 400 * 60000).toISOString(),
+          is_handled: true,
+          handled_by: 'Tim Teknis IoT',
+          handled_at: new Date(now - 380 * 60000).toISOString(),
+          notes: 'Modul sensor diganti dengan unit cadangan terisi penuh.'
+        },
+        {
+          id: 'ALM-0010',
+          patient_id: 'P003',
+          patient_name: 'Made Wijaya',
+          risk_level: 'Moderate',
+          trigger_reason: 'Takikardia Ringan (HR 108 bpm) saat Bekerja Lapangan',
+          heart_rate: 108,
+          spo2: 94,
+          gsr_value: 40,
+          env_temp: 33.8,
+          takri_score: 48,
+          event_time: new Date(now - 480 * 60000).toISOString(),
+          is_handled: true,
+          handled_by: 'Dr. Renopatch',
+          handled_at: new Date(now - 450 * 60000).toISOString(),
+          notes: 'Monitoring berkala, distabilkan dalam 20 menit.'
+        }
+      ];
+      localStorage.setItem(alarmKey, JSON.stringify(initialAlarms));
+    }
   }
+}
+
+export interface AlarmLog {
+  id: string;
+  patient_id: string;
+  patient_name: string;
+  risk_level: 'High' | 'Moderate' | 'Low';
+  trigger_reason: string;
+  heart_rate?: number;
+  spo2?: number;
+  gsr_value?: number;
+  env_temp?: number;
+  takri_score?: number;
+  event_time: string;
+  is_handled: boolean;
+  handled_by?: string;
+  handled_at?: string;
+  notes?: string;
 }

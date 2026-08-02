@@ -93,9 +93,11 @@ export default function OperatorLoginPage() {
           {/* Top Header */}
           <div>
             <div className="flex items-center justify-center gap-2.5 mb-1.5">
-              <div className="h-9 w-9 rounded-full bg-blue-600 flex items-center justify-center text-white shadow-md">
-                <Activity className="h-5 w-5" />
-              </div>
+              <img 
+                src="/logo.jpeg" 
+                alt="RENOPATCH-IP Logo" 
+                className="h-9 w-9 rounded-full object-cover shadow-md"
+              />
               <h1 className="text-xl font-bold tracking-tight text-slate-800 dark:text-white uppercase">RENOPATCH-IP</h1>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Renal Monitoring Patch for Interprofessional Collaboration</p>
